@@ -24,13 +24,6 @@ BridgeStatus = Literal["PASS", "WARN", "FAIL"]
 class MoneyModel(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
 
-    @field_validator("*", mode="before")
-    @classmethod
-    def blank_to_zero(cls, value):
-        if value is None:
-            return Decimal("0")
-        return value
-
 
 class VATReturnPeriod(MoneyModel):
     period_start: date
